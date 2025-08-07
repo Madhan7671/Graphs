@@ -1,0 +1,47 @@
+// lets imaginewhen you implement the dfs of the graph if you use for loop means it will go to each and every node if it not visited like in a graph there are two graphs inside it so that mean there are 2 connected 
+//components like for example 
+# Component 1       Component 2
+
+     1                    5
+    / \                    \
+   2   3                    6
+        \
+         4
+
+// these are one graph with vertices from 1-6 but these are disconnected so the approch is to use the dfs and then if you start from the 1 then you will visit all the node which are eighbour to 1,3,2,4 but you will 
+// not go to 5 and 6 so again you will come back to the for loop and then traverse from 5 and mark as visited so when you come back we will increment the count this was the approach
+// the code is
+
+class Solution {
+public:
+void ans(vector<bool>& visited,vector<vector<int>>& adj,int node)
+{
+    visited[node]=true;
+    for(int i:adj[node])
+    {
+        if(!visited[i])
+        {
+            ans(visited,adj,i);
+        }
+    }
+}
+    int countComponents(int n, vector<vector<int>>& edges) {
+        vector<vector<int>>adj(n);
+        for(auto& i:edges)
+        {
+            adj[i[0]].push_back(i[1]);
+            adj[i[1]].push_back(i[0]);
+        }
+        int count=0;
+        vector<bool>visited(n,0);
+        for(int i=0;i<n;i++)
+        {
+            if(!visited[i])
+            {
+                ans(visited,adj,i);
+                count++;
+            }
+        }
+        return count;
+    }
+};
