@@ -1,0 +1,62 @@
+// kruskals algorithm
+
+int findparent(int u, vector<int> &parent)
+{
+    if (u == parent[u])
+    {
+        return u;
+    }
+    return (parent[u] = findparent(parent[u], parent));
+}
+bool unionn(int u, int v, vector<int> &parent, vector<int> &rank)
+{
+    int pu = findparent(u, parent);
+    int pv = findparent(v, parent);
+    if (pu == pv)
+    {
+        return false;
+    }
+    if (rank[pu] < rank[pv])
+    {
+        parent[pu] = pv;
+    }
+    else if (rank[pv] < rank[pu])
+    {
+        parent[pv] = pu;
+    }
+    else
+    {
+        parent[pv] = pu;
+        rank[pu]++;
+    }
+    return true;
+}
+
+int main()
+{
+    int n, e;
+    cin >> n >> e;
+    vector<tuple<int, int, int>> adj;
+    for (int i = 0; i < e; i++)
+    {
+        int wt, u, v;
+        cin >> wt >> u >> v;
+        adj.push_back({wt, u, v});
+    }
+    sort(adj.begin(), adj.end());
+    vector<int> parent(n + 1);
+    for (int i = 0; i < n; i++)
+    {
+        parent[i] = i;
+    }
+    vector<int> rank(n, 0);
+    int total = 0;
+
+    for (auto &[wt, u, v] : adj)
+    {
+        if (unionn(u, v, parent, rank))
+        {
+            total += wt;
+        }
+    }
+}
