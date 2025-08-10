@@ -1,0 +1,99 @@
+bellman ford algorithm with input as 2d vector
+
+int main()
+{
+    int n, e;
+    cin >> n >> e;
+
+    vector<vector<int>> adj; // if error occured means add vector<vector<int>>adj(n,vector<int>(3));
+    for (int i = 0; i < e; i++)
+    {
+        int u, v, wt;
+        cin >> u >> v >> wt;
+        adj.push_back({u, v, wt});
+    }
+    vector<int> dist(n, INT_MAX);
+    for (int i = 0; i < n - 1; i++)
+    {
+        for (int j = 0; j < e; j++)
+        {
+            int u = adj[j][0];
+            int v = adj[j][1];
+            int wt = adj[j][2];
+            if (dist[u] + wt < dist[v])
+            {
+                dist[v] = dist[u] + wt;
+            }
+        }
+    }
+    for (int i = 0; i < e; i++)
+    {
+        int u = adj[i][0];
+        int v = adj[i][1];
+        int wt = adj[i][2];
+        if (dist[u] + wt < dist[v])
+        {
+            cout << "shortest path not found" << endl;
+        }
+    }
+    for (int i = 0; i < n; i++)
+    {
+        cout << i << ':' << dist[i];
+    }
+}
+
+bellmanford algorithm using adjacency list
+int main()
+{
+    int n, e;
+    cin >> n >> e;
+    vector<vector<pair<int, int>>> adj(n);
+    for (int i = 0; i < e; i++)
+    {
+        int u, v, wt;
+        cin >> u >> v >> wt;
+        adj[u].push_back({v, wt});
+        adj[v].push_back({u, wt});
+    }
+    vector<int> dist(n, INT_MAX);
+    for (int i = 0; i < n - 1; i++)
+    {
+        for (int u = 0; u < e; u++)
+        {
+
+            if (dist[u] == INT_MAX)
+            {
+                continue;
+            }
+            for (auto &j : adj[u])
+            {
+                int v = j.first;
+                int wt = j.second;
+
+                if (dist[v] > dist[u] + wt)
+                {
+                    dist[v] = dist[u] + wt;
+                }
+            }
+        }
+    }
+    for (int i = 0; i < n - 1; i++)
+    {
+        for (int u = 0; u < e; u++)
+        {
+            if (dist[u] == INT_MAX)
+            {
+                continue;
+            }
+            for (auto &j : adj[u])
+            {
+                int v = j.first;
+                int wt = j.second;
+                if (dist[u] + wt < dist[v])
+                {
+                    cout << "negitive cycle detected";
+                }
+            }
+        }
+    }
+}
